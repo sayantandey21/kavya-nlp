@@ -1,25 +1,64 @@
-# 🎵 KavyaNLP — Bengali Lyric Mood & Rhyme Analyzer
+<div align="center">
 
-A hybrid AI/ML and linguistic NLP web app that analyzes Bengali song lyrics and poetry for **emotional mood**, **line-by-line emotional arc**, **rhyme scheme**, and **recurring poetic motifs**.
+# 🎵 KavyaNLP
+### Bengali Song / Lyric Mood & Rhyme Analyzer
 
-🔗 **Live Demo:** [kavya-nlp-dey-s.streamlit.app](https://kavya-nlp-dey-s.streamlit.app)
+**A hybrid AI/ML & linguistic NLP web application that decodes the emotional tone, arc, rhyme structure, and poetic imagery of Bengali lyrics and poetry.**
+
+<br />
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://kavya-nlp-dey-s.streamlit.app)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Hugging Face](https://img.shields.io/badge/Model-mDeBERTa--v3-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+
+<br />
+
+[🚀 Try Live App](https://kavya-nlp-dey-s.streamlit.app) • [✨ Features](#-key-features) • [🏗️ Architecture](#️-how-it-works) • [💻 Run Locally](#-run-locally)
+
+</div>
 
 ---
 
-## ✨ Features
-- **Zero-Shot Mood Classification:** Uses the multilingual Transformer `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli` to score Bengali lyrics across moods (*Melancholic / Viraha, Romantic, Nostalgic, Hopeful, Energetic*).
-- **Line-by-Line Emotional Arc:** Plots how the song's sentiment shifts from longing (`-1`) to warmth (`+1`) across each line using Plotly.
-- **Bengali Rhyme Scheme Detector:** Normalizes Bengali Unicode (NFC), applies phonetic folding (e.g., শ/ষ/স, ণ/ন, ই/ঈ), and maps end-rhymes (`AABB`, `ABAB`, etc.).
-- **Poetic Motif & Keyword Extraction:** Highlights recurring themes across Nature, Emotion, Presence, and Time with stopword filtering.
+## 🌟 Overview
 
-## 🛠️ Tech Stack
-- **Frontend / App:** Streamlit, Plotly, Pandas
-- **AI / ML:** Hugging Face `transformers`, PyTorch (`mDeBERTa-v3`)
-- **Linguistic Engine:** Pure Python (`unicodedata`, `re`, `collections`)
+Most beginner NLP projects stop at English sentiment analysis. **KavyaNLP** tackles a **low-resource/multilingual script (Bengali)** by combining **deep learning** (zero-shot Transformer classification) with **custom linguistic algorithms** (Unicode normalization, phonetic end-rhyme folding, and motif extraction).
 
-## 🚀 Run Locally
-```bash
-git clone [https://github.com/sayantandey21/kavya-nlp.git](https://github.com/sayantandey21/kavya-nlp.git)
-cd kavya-nlp
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+Paste any Bengali song verse or poem and immediately get:
+- Semantic mood probabilities powered by a multilingual Transformer
+- A line-by-line emotional arc graph from longing to warmth
+- Automated rhyme scheme mapping (`AABB`, `ABAB`, etc.)
+- Recurring poetic imagery and keyword counts
+
+---
+
+## ✨ Key Features
+
+| Feature | Engine | What It Does |
+| :--- | :--- | :--- |
+| **🎭 Mood Classification** | `mDeBERTa-v3` (Zero-Shot) | Classifies lyrics across *Melancholic / Viraha, Romantic, Nostalgic, Hopeful,* and *Energetic* with confidence scores. |
+| **📈 Emotional Arc** | Transformer + Plotly | Scores every line on a `-1.0` (*Longing*) to `+1.0` (*Warmth*) scale to visualize how emotion shifts across the song. |
+| **🔤 Rhyme Detector** | Custom Python Engine | Normalizes Bengali Unicode (`NFC`), applies phonetic folding (e.g., `শ/ষ/স`, `ণ/ন`, `ই/ঈ`, `উ/ঊ`), and maps end-rhymes. |
+| **🌿 Poetic Motifs** | Stopword + Lexicon NLP | Filters Bengali stopwords and highlights imagery across *Nature & Sky, Emotion, Breath/Presence,* and *Time & Memory*. |
+| **⚡ Dual-Mode Toggle** | Streamlit UI | Toggle off AI analysis in the sidebar for instant linguistic & rhyme results on CPU-constrained environments. |
+
+---
+
+## 🏗️ How It Works
+
+```text
+  Bengali Lyrics Input
+          │
+          ├──────────────────────────────────────┐
+          ▼                                      ▼
+  [Linguistic Engine]                       [AI/ML Engine]
+  rhyme_analyzer.py                         nlp_engine.py
+  • NFC Unicode Normalization               • Hugging Face Zero-Shot Pipeline
+  • Phonetic Folding & Suffix Key           • MoritzLaurer/mDeBERTa-v3-base-mnli-xnli
+  • Rhyme Scheme Grouping (A, B, C...)      • Overall Mood Probability Scoring
+  • Stopword Filtering & Motif Extraction   • Line-by-Line Emotional Polarity (-1 to +1)
+          │                                      │
+          └──────────────────┬───────────────────┘
+                             ▼
+                Interactive Streamlit UI
+                (app.py + Plotly Charts)
